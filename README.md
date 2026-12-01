@@ -19,14 +19,8 @@
 Traditional note-taking tools require rigid folder structures and manual tags that quickly become unorganized. When you need to retrieve something, keyword search fails if you remember the concept rather than the exact phrasing.
 
 I built **Memory Palace** as an associative second brain inspired by the classical Method of Loci:
-- **Zero-Friction Ingestion**: Dump unformatted notes or thoughts. The ingestion pipeline summarizes, categorizes, and extracts entities using Groq, then computes dense vector embeddings with Hugging Face.
+-  Dump unformatted notes or thoughts. The ingestion pipeline summarizes, categorizes, and extracts entities using Groq, then computes dense vector embeddings with Hugging Face.
 - **Associative Semantic Recall**: Ask natural-language questions to retrieve top-k semantically relevant notes and synthesize a grounded answer with citations to original entries.
-
----
-
-## Preview
-
-![Memory Palace Hero Interface](docs/hero.png)
 
 ---
 
@@ -102,9 +96,9 @@ flowchart LR
 
 ## Tech Stack
 
-- **Frontend**: React 18, Vite, Redux Toolkit, Tailwind CSS, Lucide Icons
-- **Backend**: Node.js, Express 5 (ES Modules)
-- **AI & NLP**: Groq SDK (`llama-3`), Hugging Face Inference API (`@huggingface/inference`)
+- **Frontend**: React 18, Redux Toolkit, Tailwind CSS
+- **Backend**: Node.js, Express 5
+- **AI**: Groq SDK (`llama-3`)
 - **Databases**: MongoDB (Mongoose with vector fields), Redis (session cache and token blacklist)
 - **Infrastructure**: Docker, Docker Compose, Nginx
 
@@ -126,29 +120,6 @@ npm install --prefix frontend
 
 ### 2. Environment Variables
 Copy `.env.example` templates in each service:
-
-- `backend/auth-service/service/.env`:
-  ```ini
-  PORT=3001
-  MONGO_URI=your_mongodb_uri
-  REDIS_HOST=localhost
-  REDIS_PORT=6379
-  ACCESS_TOKEN_SECRET=your_access_token_secret
-  REFRESH_TOKEN_SECRET=your_refresh_token_secret
-  ```
-- `backend/palace-service/service/.env`:
-  ```ini
-  PORT=3002
-  MONGO_URI=your_mongodb_uri
-  HF_TOKEN=your_huggingface_token
-  GROQ_API_KEY=your_groq_api_key
-  ```
-- `backend/api-gateway-service/service/.env`:
-  ```ini
-  PORT=3000
-  AUTH_SERVICE_URL=http://localhost:3001
-  PALACE_SERVICE_URL=http://localhost:3002
-  ```
 
 ### 3. Start Development Services
 ```bash
